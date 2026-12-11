@@ -1,0 +1,5 @@
+SonarQube 26.12.0.136340
+openjdk version "21.0.13.0.2" 2026-10-22 LTS
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Semgrep 1.188.0
+SpotBugs 4.9.3 (spotbugs-maven-plugin 4.9.3.0), FindSecBugs 1.13.0, maven-pmd-plugin 3.26.0

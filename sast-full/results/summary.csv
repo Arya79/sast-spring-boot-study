@@ -1,0 +1,5 @@
+tool,run,verified_pairs,TP,FN,FP,recall,precision,security_findings,all_findings
+SonarQube,ok,12,5,7,0,0.417,1.0,7,7
+SpotBugs+FindSecBugs,ok,12,8,4,1,0.667,0.889,11,14
+PMD,ok,12,0,12,0,0.0,,0,0
+Semgrep,ok,12,7,5,0,0.583,1.0,9,9

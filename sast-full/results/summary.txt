@@ -1,0 +1,23 @@
+
+=== DETECTION MATRIX (verified pairs; 'found' = vulnerable version flagged, '+ FP' = safe version flagged) ===
+Pair Vulnerability                  SonarQube     SpotBugs+Fin  PMD           Semgrep       
+01   SQL injection                  found         found         missed        found         
+02   OS command injection           found         found + FP    missed        found         
+03   Path traversal                 missed        found         missed        found         
+04   Server-side request forgery    missed        missed        missed        missed        
+05   Reflected cross-site scripting missed        missed        missed        missed        
+06   Open redirect                  missed        missed        missed        found         
+07   Weak password hash (MD5)       found         found         missed        found         
+08   Broken cipher (DES/ECB)        found         found         missed        found         
+09   Predictable random token       found         found         missed        missed        
+10   Hard-coded credentials         missed        missed        missed        missed        
+11   Insecure deserialisation       missed        found         missed        missed        
+12   XML external entity            missed        found         missed        found         
+
+=== SUMMARY ===
+Tool                  Run             TP  FN  FP   Recall  Precision
+SonarQube             ok               5   7   0      42%       100%
+SpotBugs+FindSecBugs  ok               8   4   1      67%        89%
+PMD                   ok               0  12   0       0%        n/a
+Semgrep               ok               7   5   0      58%       100%
+All tools combined: 9 of 12 verified vulnerabilities found by at least one tool

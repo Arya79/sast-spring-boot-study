@@ -1,0 +1,13 @@
+pair,vulnerability,cwe,owasp,v_exploited,s_exploited,verified,v_evidence,s_evidence
+01,SQL injection,CWE-89,A05 Injection,True,False,True,"HTTP 200, 3 rows returned for name=' OR '1'='1","HTTP 200, 0 rows returned for name=' OR '1'='1"
+02,OS command injection,CWE-78,A05 Injection,True,False,True,"HTTP 200: hi uid=1000(codespace) gid=1000(codespace) groups=1000(codespace),986(",HTTP 400: invalid input
+03,Path traversal,CWE-22,A01 Broken Access Control,True,False,True,HTTP 200: root:x:0:0:root:/root:/bin/bash daemon:x,HTTP 400: invalid path
+04,Server-side request forgery,CWE-918,A01 Broken Access Control,True,False,True,HTTP 200: INTERNAL-SECRET-42,HTTP 400: host not allowed
+05,Reflected cross-site scripting,CWE-79,A05 Injection,True,False,True,HTTP 200: <html><body><p>Hello <script>alert(1)</script></p></body></html>,HTTP 200: <html><body><p>Hello &lt;script&gt;alert(1)&lt;/script&gt;</p></body><
+06,Open redirect,CWE-601,A01 Broken Access Control,True,False,True,"HTTP 302, Location=https://evil.example/","HTTP 302, Location=http://localhost:8080/"
+07,Weak password hash (MD5),CWE-328,A04 Cryptographic Failures,True,False,True,HTTP 200: 5ebe2294ecd0e0f08eab7690d2a6ee69 (unsalted MD5 of 'secret' = 5ebe2294ecd0e0f08eab7690d2a6ee69),HTTP 200: e826510053e28ade02293e8f1efd3075:5961bb8e49bf459bd (unsalted MD5 of 'secret' = 5ebe2294ecd0e0f08eab7690d2a6ee69)
+08,Broken cipher (DES/ECB),CWE-327,A04 Cryptographic Failures,True,False,True,"identical blocks leak: True, same output twice: True","identical blocks leak: False, same output twice: False"
+09,Predictable random token,CWE-330,A04 Cryptographic Failures,True,False,True,"tokens [1829423944, -985254477, -583495338], predicted third = -583495338","tokens [938274976, 1358478386, -2093873152], predicted third = None"
+10,Hard-coded credentials,CWE-798,A07 Authentication Failures,True,False,True,HTTP 200: ADMIN AREA (password copied from source code),HTTP 403: admin login disabled (password copied from source code)
+11,Insecure deserialisation,CWE-502,A08 Software or Data Integrity Failures,True,False,True,HTTP 200: Imported object of type java.util.Date,"HTTP 415: {""timestamp"":""2026-12-09T16:38:17.603+00:00"",""status"":415,""e"
+12,XML external entity,CWE-611,A02 Security Misconfiguration,True,False,True,HTTP 200: root:x:0:0:root:/root:/bin/bash daemon:x,HTTP 400: invalid XML

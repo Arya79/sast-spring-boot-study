@@ -1,0 +1,13 @@
+pair,vulnerability,cwe,owasp,SonarQube,SonarQube rules (V),SonarQube rules (S),SpotBugs+FindSecBugs,SpotBugs+FindSecBugs rules (V),SpotBugs+FindSecBugs rules (S),PMD,PMD rules (V),PMD rules (S),Semgrep,Semgrep rules (V),Semgrep rules (S)
+01,SQL injection,CWE-89,A05 Injection,found,java:S2077,,found,SQL_INJECTION_SPRING_JDBC,,missed,,,found,spring-sqli; tainted-sql-string,
+02,OS command injection,CWE-78,A05 Injection,found,java:S4036,,found + FP,COMMAND_INJECTION,COMMAND_INJECTION,missed,,,found,tainted-system-command,
+03,Path traversal,CWE-22,A01 Broken Access Control,missed,,,found,PATH_TRAVERSAL_IN,,missed,,,found,tainted-file-path,
+04,Server-side request forgery,CWE-918,A01 Broken Access Control,missed,,,missed,,,missed,,,missed,,
+05,Reflected cross-site scripting,CWE-79,A05 Injection,missed,,,missed,,,missed,,,missed,,
+06,Open redirect,CWE-601,A01 Broken Access Control,missed,,,missed,,,missed,,,found,unvalidated-redirect,
+07,Weak password hash (MD5),CWE-328,A04 Cryptographic Failures,found,java:S4790,,found,WEAK_MESSAGE_DIGEST_MD5,,missed,,,found,use-of-md5,
+08,Broken cipher (DES/ECB),CWE-327,A04 Cryptographic Failures,found,java:S5542; java:S5547; java:S6437,,found,CIPHER_INTEGRITY; DES_USAGE; ECB_MODE,,missed,,,found,des-is-deprecated; ecb-cipher,
+09,Predictable random token,CWE-330,A04 Cryptographic Failures,found,java:S2245,,found,PREDICTABLE_RANDOM,,missed,,,missed,,
+10,Hard-coded credentials,CWE-798,A07 Authentication Failures,missed,,,missed,,,missed,,,missed,,
+11,Insecure deserialisation,CWE-502,A08 Software or Data Integrity Failures,missed,,,found,OBJECT_DESERIALIZATION,,missed,,,missed,,
+12,XML external entity,CWE-611,A02 Security Misconfiguration,missed,,,found,XXE_DOCUMENT,,missed,,,found,documentbuilderfactory-disallow-doctype-decl-missing,
